@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Farhat & Wais — A Secret From Fetrat 💗</title>
+
+  <style>
+    body{
+      margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+      padding:16px; font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;
+      background:
+        radial-gradient(circle at 12% 10%, #ffffff, rgba(255,255,255,0) 40%),
+        radial-gradient(circle at 80% 25%, #e9fff6, rgba(255,255,255,0) 45%),
+        radial-gradient(circle at 35% 90%, #fff3e6, rgba(255,255,255,0) 45%),
+        linear-gradient(135deg, #eef6ff, #fbf7ff);
+      transition: background .6s ease;
+    }
+    .card{
+      width:min(720px, 100%);
+      background: rgba(255,255,255,0.96);
+      border-radius:26px;
+      padding:22px;
+      box-shadow:0 24px 70px rgba(0,0,0,0.12);
+      text-align:center;
+      overflow:hidden;
+    }
+    .badges{margin-bottom:10px}
+    .badge{
+      display:inline-block; margin:4px; padding:6px 12px; border-radius:999px;
+      background:#f3f3f3; font-size:12px; color:#444;
+    }
+    h1{margin:12px 0 6px;font-size:22px}
+    p{margin:0;color:#555;line-height:1.7;font-size:14px}
+    .stage{margin-top:18px}
+    .bubble{
+      margin:14px auto 0; width:min(600px, 100%);
+      background:#ffffff; border:1px solid #ececec; border-radius:20px;
+      padding:14px 14px; text-align:left;
+    }
+    .type{
+      min-height:72px; font-size:14px; line-height:1.7; color:#444; white-space:pre-wrap;
+    }
+    .btn{
+      margin-top:14px; border:none; background:#111; color:#fff;
+      padding:12px 16px; border-radius:14px; cursor:pointer; font-size:14px;
+      box-shadow:0 10px 22px rgba(0,0,0,0.18);
+    }
+    .btn:active{transform:scale(.99)}
+    .tiny{margin-top:10px; font-size:12px; color:#888}
+
+    .sparkle{font-size:28px; animation: float 1.6s ease-in-out infinite;}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+    .heartWrap{margin-top:12px; display:flex; flex-direction:column; align-items:center; gap:6px;}
+    .heart{font-size:54px; animation: beat 1s infinite;}
+    @keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+
+    .envelopeWrap{margin-top:14px; display:flex; flex-direction:column; align-items:center; gap:10px;}
+    .envelope{
+      width:160px;height:105px;border-radius:18px;
+      background: linear-gradient(135deg, #ffffff, #f4f4f4);
+      box-shadow: 0 16px 30px rgba(0,0,0,0.16);
+      display:flex; align-items:center; justify-content:center;
+      cursor:pointer; user-select:none; position:relative; border:1px solid #eaeaea;
+    }
+    .envelopeText{font-weight:900;font-size:12px;color:#666;letter-spacing:.3px;}
+    .seal{position:absolute;width:28px;height:28px;border-radius:50%;background:#ffd7a9;bottom:10px;right:12px;}
+
+    .balloonWrap{margin-top:14px; display:flex; flex-direction:column; align-items:center; gap:10px;}
+    .balloon{
+      width:110px;height:145px;
+      border-radius:60px 60px 60px 60px / 80px 80px 60px 60px;
+      background: radial-gradient(circle at 30% 20%, #ffffff, #e9e9e9);
+      box-shadow: 0 16px 30px rgba(0,0,0,0.16);
+      position:relative; cursor:pointer; user-select:none;
+      transition: transform .15s ease;
+    }
+    .balloon:hover{transform: translateY(-2px)}
+    .balloon::after{
+      content:""; position:absolute; bottom:-28px; left:50%; transform:translateX(-50%);
+      width:2px; height:28px; background:#9a9a9a;
+    }
+    .balloonLabel{
+      position:absolute; left:50%; bottom:22px; transform:translateX(-50%);
+      font-size:12px; font-weight:900; color:#666;
+    }
+    @keyframes pop {0%{transform:scale(1);opacity:1}50%{transform:scale(1.2);opacity:.9}100%{transform:scale(.1);opacity:0}}
+
+    .countdown{font-size:46px;font-weight:900;letter-spacing:1px;margin-top:10px;color:#111;}
+
+    .final{
+      display:none; margin-top:18px; padding:16px; border-radius:22px;
+     background: linear-gradient(135deg, #dff2ff, #8fd0ff);
+      text-align:center;
+    }
+    .postcard{
+      background: rgba(255,255,255,0.6);
+      border:2px dashed rgba(255,255,255,0.9);
+      border-radius:18px;
+      padding:16px;
+      text-align:left;
+    }
+    .finalTitle{text-align:center;font-size:28px;margin:0 0 10px;color:#2a2a2a;}
+    .longMsg{margin-top:10px;font-size:14px;line-height:1.85;color:#333;white-space:pre-wrap;}
+    .screenshot{margin-top:10px;font-size:12px;color:#6b6b6b;text-align:center;}
+
+    /* NEW: guest messages */
+    .guest{
+      margin-top:14px;
+      padding:14px;
+      border-radius:18px;
+      background: rgba(255,255,255,0.75);
+      border:1px solid rgba(255,255,255,0.9);
+    }
+    .guest h2{margin:0 0 8px; font-size:16px; text-align:center; color:#222;}
+    .row{display:flex; gap:10px; flex-wrap:wrap; justify-content:center;}
+    .input, .textarea{
+      width:min(520px, 100%);
+      padding:12px;
+      border-radius:14px;
+      border:1px solid #ddd;
+      outline:none;
+      font-size:14px;
+      font-family:inherit;
+      background:#fff;
+    }
+    .textarea{min-height:110px; resize:vertical;}
+    .miniBtns{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:10px;}
+    .btn2{
+      border:none; background:#ffffff; color:#111;
+      padding:11px 14px; border-radius:14px; cursor:pointer;
+      box-shadow:0 10px 22px rgba(0,0,0,0.08);
+      border:1px solid rgba(0,0,0,0.08);
+      font-weight:700; font-size:13px;
+    }
+    .preview{
+      margin-top:10px;
+      padding:12px;
+      border-radius:14px;
+      background:#fff;
+      border:1px dashed rgba(0,0,0,0.14);
+      text-align:left;
+      white-space:pre-wrap;
+      color:#333;
+      font-size:14px;
+      line-height:1.6;
+    }
+
+    .confetti{ position:fixed; inset:0; pointer-events:none; overflow:hidden; }
+    .dot{ position:absolute; width:10px; height:10px; border-radius:50%; opacity:.95; animation: fall 1.3s linear forwards; }
+    @keyframes fall{ from{transform:translateY(-10px) rotate(0deg)} to{transform:translateY(110vh) rotate(180deg)} }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <div class="badges">
+      <span class="badge">Farhat 💗</span>
+      <span class="badge">Wais 💙</span>
+      <span class="badge">From Khala Fetrat 🌸</span>
+    </div>
+
+    <h1>✨ 10 Steps of Suspense ✨</h1>
+    <p>No colors yet… keep guessing 😄</p>
+
+    <div class="stage" id="stage"></div>
+
+    <div class="final" id="final">
+      <div class="postcard">
+        <div class="finalTitle">It’s a Boy 💙</div>
+<p style="text-align:center;margin-bottom:10px;">
+  Farhat & Wais, your little prince is on the way 👑💙
+</p>
+
+        <div class="longMsg" id="longMsg"></div>
+
+        <div class="guest">
+          <h2>💌 Now everyone: write a message for our little cute BOY</h2>
+          <div class="row">
+            <input class="input" id="guestName" placeholder="Your name (example: Sana)" />
+          </div>
+          <div class="row" style="margin-top:10px;">
+            <textarea class="textarea" id="guestText" placeholder="Write your sweet message here... "></textarea>
+          </div>
+
+          <div class="miniBtns">
+            <button class="btn2" onclick="makeMessage()">Create my message ✨</button>
+            <button class="btn2" onclick="copyMessage()">Copy</button>
+            <button class="btn2" onclick="sendWhatsApp()">Send on WhatsApp</button>
+          </div>
+
+          <div class="preview" id="preview">
+Your message will appear here…
+          </div>
+
+          <div class="screenshot">Tip: After writing, take a screenshot or send on WhatsApp </div>
+        </div>
+
+        <div class="screenshot">📸 Take a screenshot — keep this memory forever </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="confetti" id="confetti"></div>
+
+<script>
+  const longMessage =
+`From your Khala Fetrat 💗
+
+My precious little prince…
+Even before I meet you, I already love you with my whole heart.
+
+I can’t stop imagining your tiny hands, your soft little cheeks, your first smile, and the way you will make our family’s world brighter just by being here.
+You are already a blessing, sweetheart — and you are already mine to love.
+
+One day I will hold you close and whisper, “You are safe, you are loved, and you will always have me.”
+I will spoil you with kisses, protect you like my own, and cheer for every little step you take in life.
+When you laugh, I will laugh.
+When you cry, I will be there.
+When you grow, I will be your biggest supporter.
+
+Farhat & Wais, you are going to be the most beautiful parents.
+And my baby boy… your Khala Fetrat is waiting for you with open arms.
+
+I love you endlessly, little prince 💞💙`;
+
+  const stage = document.getElementById("stage");
+  const finalBox = document.getElementById("final");
+  const longMsgEl = document.getElementById("longMsg");
+  const confetti = document.getElementById("confetti");
+
+  let step = 1;
+
+  function typeInto(el, text, speed=26, onDone){
+    el.textContent = "";
+    let i = 0;
+    function tick(){
+      el.textContent += text.charAt(i);
+      i++;
+      if(i < text.length) setTimeout(tick, speed);
+      else if(onDone) onDone();
+    }
+    tick();
+  }
+
+  function render(){
+    if(step === 1){
+      stage.innerHTML = `
+        <div class="bubble"><div class="type" id="t1"></div></div>
+        <button class="btn" onclick="next()">Step 1 done 😭✨</button>
+        <div class="tiny">Step 1 of 10</div>
+      `;
+      typeInto(document.getElementById("t1"),
+        "Guess whether I am a BOY or a GIRL… 💙💗\nNo clues yet… just suspense 😄");
+    }
+
+    if(step === 2){
+      stage.innerHTML = `
+        <div class="bubble"><div class="type" id="t2"></div></div>
+        <button class="btn" onclick="next()">Okay… promise 😭</button>
+        <div class="tiny">Step 2 of 10</div>
+      `;
+      typeInto(document.getElementById("t2"),
+        "Step 2: Make a promise…\nYou will not guess too fast 😭✨");
+    }
+
+    if(step === 3){
+      stage.innerHTML = `
+        <div class="bubble">
+          <div class="type" id="t3"></div>
+          <div class="heartWrap">
+            <div class="sparkle">✨✨✨</div>
+            <div class="tiny">Tap the button for magic</div>
+          </div>
+        </div>
+        <button class="btn" onclick="next()">Give me magic ✨</button>
+        <div class="tiny">Step 3 of 10</div>
+      `;
+      typeInto(document.getElementById("t3"),
+        "Step 3: Sprinkle a little magic over this moment…");
+    }
+
+    if(step === 4){
+      stage.innerHTML = `
+        <div class="bubble"><div class="type" id="t4"></div></div>
+        <button class="btn" onclick="next()">Tell me 😭💗</button>
+        <div class="tiny">Step 4 of 10</div>
+      `;
+      typeInto(document.getElementById("t4"),
+        "Step 4: This surprise is made with love…\nFrom your Khala, Fetrat 🌸");
+    }
+
+    if(step === 5){
+      stage.innerHTML = `
+        <div class="bubble"><div class="type" id="t5"></div></div>
+        <button class="btn" onclick="next()">Wish made 💞</button>
+        <div class="tiny">Step 5 of 10</div>
+      `;
+      typeInto(document.getElementById("t5"),
+        "Step 5: Make a tiny wish for the baby…\n(Okay, done? 😄)");
+    }
+
+    if(step === 6){
+      stage.innerHTML = `
+        <div class="bubble">
+          <div class="type" id="t6"></div>
+          <div class="envelopeWrap">
+            <div class="envelope" onclick="openEnvelope()">
+              <div class="envelopeText">TAP TO OPEN 💌</div>
+              <div class="seal"></div>
+            </div>
+            <div class="tiny">Step 6: Open the secret envelope 😭</div>
+          </div>
+        </div>
+        <div class="tiny">Step 6 of 10</div>
+      `;
+      typeInto(document.getElementById("t6"),
+        "Step 6: One clue… not the answer.\nTap the envelope…");
+    }
+
+    if(step === 7){
+      stage.innerHTML = `
+        <div class="bubble">
+          <div class="type" id="t7"></div>
+          <div class="heartWrap">
+            <div class="heart">🤍</div>
+            <div class="tiny">Still confusing… boy or girl? 😄</div>
+          </div>
+        </div>
+        <button class="btn" onclick="next()">My heart 😭</button>
+        <div class="tiny">Step 7 of 10</div>
+      `;
+      typeInto(document.getElementById("t7"),
+        "Step 7: Feel the heartbeat of love for a moment…");
+    }
+
+    if(step === 8){
+      stage.innerHTML = `
+        <div class="bubble"><div class="type" id="t8"></div></div>
+        <button class="btn" onclick="next()">Shaken 😭✨</button>
+        <div class="tiny">Step 8 of 10</div>
+      `;
+      typeInto(document.getElementById("t8"),
+        "Step 8: Shake your phone once (for luck) 😄\nOkay now press the button…");
+    }
+
+    if(step === 9){
+      stage.innerHTML = `
+        <div class="blue bubble">
+          <div class="type" id="t9"></div>
+          <div class="balloonWrap">
+            <div class="balloon" id="balloon" onclick="popBalloon()">
+              <div class="balloonLabel">Tap to POP 🎈</div>
+            </div>
+            <div class="tiny">Step 9: Pop it to unlock the FINAL 😭</div>
+          </div>
+        </div>
+        <div class="tiny">Step 9 of 10</div>
+      `;
+      typeInto(document.getElementById("t9"),
+        "Step 9: The balloon holds the last lock…\nPop it 😭✨");
+    }
+
+    if(step === 10){
+      stage.innerHTML = `
+        <div class="blue bubble">
+          <div class="type" id="t10"></div>
+          <div class="countdown" id="countdown">3</div>
+        </div>
+        <div class="tiny">Step 10 of 10</div>
+      `;
+      typeInto(document.getElementById("t10"),
+        "Final step… don’t blink",
+        28,
+        () => startCountdown()
+      );
+    }
+  }
+
+  function next(){ step++; render(); }
+
+  function openEnvelope(){
+    try{
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = "triangle";
+      o.frequency.setValueAtTime(440, ctx.currentTime);
+      g.gain.setValueAtTime(0.08, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.12);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(); o.stop(ctx.currentTime + 0.13);
+    } catch(e){}
+    step = 7;
+    render();
+  }
+
+  function popBalloon(){
+    const b = document.getElementById("balloon");
+    if(!b) return;
+
+    try{
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = "square";
+      o.frequency.setValueAtTime(220, ctx.currentTime);
+      g.gain.setValueAtTime(0.15, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.08);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(); o.stop(ctx.currentTime + 0.09);
+    } catch(e){}
+
+    b.style.animation = "pop 0.45s forwards";
+    setTimeout(() => { step = 10; render(); }, 430);
+  }
+
+  function startCountdown(){
+    const el = document.getElementById("countdown");
+    if(!el) return;
+    let n = 3;
+    el.textContent = n;
+    const timer = setInterval(()=>{
+      n--;
+      el.textContent = n;
+      if(n <= 0){
+        clearInterval(timer);
+        revealFinal();
+      }
+    }, 650);
+  }
+
+  function revealFinal(){
+    burst();
+    stage.innerHTML = "";
+    document.body.style.background =
+  "radial-gradient(circle at top, #ffffff, #dff1ff, #b8e0ff)";
+    longMsgEl.textContent = longMessage;
+    finalBox.style.display = "block";
+  }
+
+  function burst(){
+    confetti.innerHTML = "";
+    for(let i=0;i<110;i++){
+      const d=document.createElement("div");
+      d.className="dot";
+      d.style.left = Math.random()*100 + "vw";
+      d.style.top = (-10 - Math.random()*40) + "px";
+      d.style.animationDelay = (Math.random()*0.2) + "s";
+      const r = 190 + Math.floor(Math.random()*65);
+      const g = 175 + Math.floor(Math.random()*65);
+      const b = 190 + Math.floor(Math.random()*65);
+      d.style.background = `rgb(${r},${g},${b})`;
+      confetti.appendChild(d);
+    }
+    setTimeout(()=>confetti.innerHTML="", 1700);
+  }
+
+  // ===== NEW: guest message create/copy/whatsapp =====
+  function makeMessage(){
+    const name = (document.getElementById("guestName").value || "Someone").trim();
+    const text = (document.getElementById("guestText").value || "").trim();
+
+    const msg =
+`To our little cute boy 
+
+From: ${name}
+
+${text}
+
+Farhat & Wais, congratulations 🥹✨`;
+
+    document.getElementById("preview").textContent = msg;
+  }
+
+  async function copyMessage(){
+    const msg = document.getElementById("preview").textContent.trim();
+    if(!msg || msg === "Your message will appear here…") {
+      alert("First write your message and click 'Create my message' ✨");
+      return;
+    }
+    try{
+      await navigator.clipboard.writeText(msg);
+      alert("Copied ✅ Now paste it in WhatsApp 💗");
+    } catch(e){
+      alert("Copy not allowed. Just select the text and copy manually.");
+    }
+  }
+
+  function sendWhatsApp(){
+    const msg = document.getElementById("preview").textContent.trim();
+    if(!msg || msg === "Your message will appear here…") {
+      alert("First write your message and click 'Create my message' ✨");
+      return;
+    }
+    const url = "https://wa.me/?text=" + encodeURIComponent(msg);
+    window.open(url, "_blank");
+  }
+
+  render();
+</script>
+</body>
+</html>
